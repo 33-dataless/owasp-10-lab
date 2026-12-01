@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 
+from logging import getLogger
+log = getLogger(__name__)
 
 class PageHandler:
     def __init__(self, templates):

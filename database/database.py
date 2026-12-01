@@ -1,6 +1,6 @@
 import os 
 import logging
-from config import config 
+from config.config import config 
 
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine
 from sqlalchemy.orm import DeclarativeBase
