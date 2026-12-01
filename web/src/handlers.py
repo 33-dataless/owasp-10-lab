@@ -24,6 +24,7 @@ class PageHandler:
         return {"message": f"Hello, {name}!"}
 
     async def login(self, username: str = Form(...), password: str = Form(...)):
+        
         # TODO: проверка через AuthService + установка сессионной cookie
         return {"message": f"Login attempt for {username}"}
 

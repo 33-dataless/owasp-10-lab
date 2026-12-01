@@ -8,8 +8,8 @@ class HelloApi:
     def __init__(self):
         self.router = APIRouter(prefix="/api")
 
-        self.router.add_api_route("/health", self.hello, methods=["GET"])
+        self.router.add_api_route("/health", self.health, methods=["GET"])
 
     async def health(self):
-        log.info("API HELLO CALLED")
+        log.info("API HEALTH CALLED")
         return {"message": "200"}
