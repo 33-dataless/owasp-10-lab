@@ -1,5 +1,5 @@
-from base_repository import BaseRepository
-from tables import Users
+from .base_repository import BaseRepository
+from database.tables import Users
 
 class UsersRepository(BaseRepository[Users]):
     def __init__(self, session):

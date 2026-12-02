@@ -3,7 +3,7 @@ from typing import Generic, TypeVar
 from sqlalchemy import select, delete, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from database import Base
+from database.database import Base
 
 ModelType = TypeVar("ModelType", bound=Base)
 class BaseRepository(Generic[ModelType]):
