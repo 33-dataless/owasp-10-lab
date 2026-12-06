@@ -1,3 +1,4 @@
+from database.repository.auth_event_repository import AuthEventRepository
 
 class AuthService:
     def __init__(self):

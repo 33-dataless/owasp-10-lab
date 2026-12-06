@@ -3,9 +3,12 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database.manager import db
+
 from secure.validation.create_user_model import UserCreateModel
+from secure.validation.auth_model import AuthModel, AuthEventCreate
 
 from service.user_service import UserService
+from service.auth_service import AuthEventRepository
 
 from logging import getLogger
 log = getLogger(__name__)
@@ -16,22 +19,25 @@ class PageHandler:
         self.router = APIRouter()
 
         self.router.add_api_route("/", self.home, methods=["GET"], response_class=HTMLResponse)
-        self.router.add_api_route("/send", self.send, methods=["POST"])
         self.router.add_api_route("/login", self.login, methods=["POST"])
         self.router.add_api_route("/register", self.register, methods=["POST"])
         self.router.add_api_route("/logout", self.logout, methods=["POST"])
 
-    async def home(self, request: Request):
-        return self.templates.TemplateResponse(
-            request, "index.html", {"title": "Home"}
-        )
-
     async def send(self, name: str = Form(...)):
         return {"message": f"Hello, {name}!"}
 
-    async def login(self, username: str = Form(...), password: str = Form(...)):
+    async def login(self, 
+        request: Request,
+        username: str = Form(...), 
+        password: str = Form(...)
+    ):
+        auth_data = AuthModel(
+            username=username,
+            password=password
+        )
+        
         # TODO: проверка через AuthService + установка сессионной cookie
-        return {"message": f"Login attempt for {username}"}
+        
 
     async def register(self,
         username: str = Form(...),
