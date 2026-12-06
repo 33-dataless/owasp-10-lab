@@ -1,6 +1,9 @@
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Request, Form, Depends, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
-from secure.validation.user_model import UserCreateModel
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from database.manager import db
+from secure.validation.create_user_model import UserCreateModel
 
 from service.user_service import UserService
 
@@ -30,11 +33,28 @@ class PageHandler:
         # TODO: проверка через AuthService + установка сессионной cookie
         return {"message": f"Login attempt for {username}"}
 
-    async def register(self, user: UserCreateModel):
-        
-        user_service = UserService()
+    async def register(self,
+        username: str = Form(...),
+        email: str = Form(...),
+        password: str = Form(...),
+        repeat_password: str = Form(...),
+        session: AsyncSession = Depends(db.get_session),
+    ):
+        if password != repeat_password:
+            raise HTTPException(
+                status_code=400,
+                detail="password do not match"
+            )
+
+        user = UserCreateModel(
+            username=username,
+            email=email, 
+            password=password,
+            repeat_password=repeat_password
+        )
+
+        user_service = UserService(session)
         await user_service.create_new_user(user)
-        return {"message": f"Registered {username} ({email})"}
 
     async def logout(self):
         # TODO: удаление сессии + очистка cookie
